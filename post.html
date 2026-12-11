@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Blog · Arta Hashemi</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500&family=Fira+Sans:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="blog">
+<main class="wrap">
+
+  <article class="post">
+    <p class="small"><a href="blog.html">← All entries</a></p>
+    <h1 id="title">Loading…</h1>
+    <p class="small"><time id="date"></time> <span id="tags"></span></p>
+    <div class="prose" id="body"></div>
+  </article>
+
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/posts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+  const slug = decodeURIComponent(location.hash.slice(1));
+  const post = POSTS.find(p => p.slug === slug);
+
+  if (!post) {
+    document.getElementById("title").textContent = "Post not found";
+    document.getElementById("body").innerHTML = '<p>Check the address, or go back to <a href="blog.html">all entries</a>.</p>';
+  } else {
+    document.title = `${post.title} · Arta Hashemi`;
+    document.getElementById("title").textContent = post.title;
+    document.getElementById("date").textContent = post.date;
+    document.getElementById("tags").innerHTML = post.tags.map(t => ` <a class="tag" href="blog.html#${t}">${t}</a>`).join("");
+
+    fetch(`posts/${slug}.md`)
+      .then(r => r.ok ? r.text() : Promise.reject())
+      .then(md => document.getElementById("body").innerHTML = marked.parse(md))
+      .catch(() => document.getElementById("body").innerHTML = `<p>Could not load posts/${slug}.md. Check the file exists.</p>`);
+  }
+</script>
+</body>
+</html>

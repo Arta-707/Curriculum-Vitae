@@ -1,22 +1,19 @@
-# ARTA Personal CV Website
+# 707.center
 
-da link: www.707.center
+Static site: HTML, CSS, JavaScript. No build step.
 
-just my personal website: a place for CV, notes, and the things I am building around medicine. 
-and hopefully book review logs in the future.
+| Change                         | File |
+|--------------------------------|------|
+| Colours, fonts, layout         | `assets/style.css` |
+| Navigation, footer, the cat    | `assets/site.js` (`SITE`) |
+| Home: facts, projects          | `index.html` |
+| About                          | `about.html` |
+| Contact address, subject tag   | `connect.html` (`ADDRESS`, `TAG`) |
+| Blog posts                     | `assets/posts.js` + `posts/<slug>.md` |
+| EEG background                 | `assets/eeg.js` (`EEG_LOOK`) |
 
-## Project Overview
+The EEG is PhysioNet EEGMMIDB subject S001 (ODC-By); keep the "Repo" credit on the home page.
 
-It's a static GitHub Pages-ready website. It uses root-level files only, so it is easy to edit, preview, and deploy.
+Contact-form mail goes to `artahashemi003+site@gmail.com` with `#directed` in the subject.
 
-## Technologies Used
-
-- HTML
-- CSS
-- Vanilla JavaScript
-
-## License
-
-Source code is licensed under AGPL-3.0 license.
-
-Personal content, CV information, images, biography, branding, book reviews, and written material are Copyright © Arta Hashemi / ARTA. All rights reserved.
+Local preview: `npx serve`, then open the address it prints.

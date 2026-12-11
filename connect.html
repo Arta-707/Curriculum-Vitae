@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Connect · Arta Hashemi</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500&family=Fira+Sans:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="connect">
+<main class="wrap">
+
+  <header class="page-head">
+    <h1>Connect</h1>
+    <p>Find me on these, copy my email, or write to me below.</p>
+  </header>
+
+  <nav class="socials" aria-label="Social links">
+    <a class="social" href="https://github.com/Arta-707" title="GitHub" aria-label="Arta Hashemi on GitHub" style="color: #FFFFFF">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.5v-1.9c-2.78.62-3.36-1.2-3.36-1.2-.46-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .08 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.74 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.43.2 2.48.1 2.74.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.06.36.32.68.94.68 1.89v2.8c0 .28.18.6.69.5A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
+    </a>
+    <a class="social" href="https://www.linkedin.com/in/arta-hashemi" title="LinkedIn" aria-label="Arta Hashemi on LinkedIn" style="color: #0a66c2">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.1 3.5a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2ZM3.3 8.9h3.6V20H3.3V8.9Zm5.8 0h3.4v1.5h.1c.5-.9 1.6-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6V20h-3.6v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H9.1V8.9Z"/></svg>
+    </a>
+    <button class="social" type="button" data-copy="artahashemi003@gmail.com" title="Copy my email address" aria-label="Copy Arta Hashemi's email address" style="color: #E8746E">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2.75" y="5" width="18.5" height="14" rx="1.5"/><path d="m3 5.5 9 7.25 9-7.25M3 18.5l6.6-6.1M21 18.5l-6.6-6.1"/></svg>
+    </button>
+  </nav>
+
+  <section class="block" id="write">
+    <h2>Send me an E-mail</h2>
+    <form class="mail-form" id="mail-form">
+      <label>Subject
+        <input id="mail-subject" required maxlength="120" placeholder="What is it about?">
+      </label>
+      <label>Message
+        <textarea id="mail-body" required placeholder="Your message"></textarea>
+      </label>
+      <button class="button" type="submit">Send</button>
+    </form>
+  </section>
+
+</main>
+<script src="assets/site.js"></script>
+<script>
+  const ADDRESS = "artahashemi003+site@gmail.com";
+  const TAG = "#directed";
+
+  document.getElementById("mail-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const subject = encodeURIComponent(`${TAG} ${document.getElementById("mail-subject").value}`);
+    const body = encodeURIComponent(document.getElementById("mail-body").value);
+    location.href = `mailto:${ADDRESS}?subject=${subject}&body=${body}`;
+  });
+</script>
+</body>
+</html>

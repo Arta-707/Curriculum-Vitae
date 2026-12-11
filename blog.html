@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Blog · Arta Hashemi</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500&family=Fira+Sans:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="blog">
+<main class="wrap">
+
+  <header class="page-head">
+    <h1>Blog</h1>
+  </header>
+
+  <div class="blog-list">
+    <div class="filter" id="filter" aria-label="Filter by tag"></div>
+    <ol class="records" id="list"></ol>
+  </div>
+
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/posts.js"></script>
+<script>
+  const filter = document.getElementById("filter");
+  const list = document.getElementById("list");
+
+  const tagCounts = {};
+  TAGS.forEach(t => tagCounts[t] = 0);
+  POSTS.forEach(p => p.tags.forEach(t => tagCounts[t] = (tagCounts[t] || 0) + 1));
+  const tags = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a]);
+
+  function show(tag) {
+    filter.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tag === tag));
+    const posts = tag ? POSTS.filter(p => p.tags.includes(tag)) : POSTS;
+
+    list.innerHTML = posts.length
+      ? posts.map(p => `
+        <li>
+          <span class="no">${String(POSTS.length - POSTS.indexOf(p)).padStart(2, "0")}</span>
+          <time datetime="${p.date}">${p.date}</time>
+          <div class="entry">
+            <h3><a href="post.html#${p.slug}">${p.title}</a></h3>
+            <p>${p.summary}</p>
+            <div class="tags">${p.tags.map(t => `<button class="tag" data-tag="${t}">${t}</button>`).join("")}</div>
+          </div>
+        </li>`).join("")
+      : "";
+  }
+
+  filter.innerHTML = `<button data-tag="">All<span>${POSTS.length}</span></button>` +
+    tags.map(t => `<button data-tag="${t}">${t}<span>${tagCounts[t]}</span></button>`).join("");
+
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-tag]");
+    if (!el) return;
+    e.preventDefault();
+    history.replaceState(null, "", el.dataset.tag ? "#" + el.dataset.tag : location.pathname);
+    show(el.dataset.tag);
+  });
+
+  show(decodeURIComponent(location.hash.slice(1)));
+</script>
+</body>
+</html>
